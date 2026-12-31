@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="catalog-section product-showcase">
+    <a class="catalog-back" href="{% url 'catalog' %}?lang={{ lang }}">&larr; {{ catalog_labels.back }}</a>
+    <article class="product-detail">
+        <div class="product-photos{% if product.photos %} product-photos-with-gallery{% endif %}">
+            <button type="button" class="product-detail-photo" data-image-preview aria-label="{{ product.name }}">
+                <img src="{{ product.image.url }}" alt="{{ product.image.alt|default:product.name }}" decoding="async">
+            </button>
+            {% if product.photos %}
+            <div class="product-gallery">
+                {% for photo in product.photos %}
+                <button type="button" class="product-gallery-photo" data-image-preview aria-label="{{ photo.alt|default:product.name }} {{ forloop.counter }}">
+                    <img src="{{ photo.url }}" alt="{{ photo.alt|default:product.name }}" loading="lazy" decoding="async">
+                </button>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="product-summary">
+            {% if product.brand %}<p class="product-brand">{{ product.brand }}</p>{% endif %}
+            <h1>{{ product.display_name }}</h1>
+            {% include 'products/price.html' %}
+            {% if product.colours %}
+            <section class="product-option-group">
+                <h2>{{ catalog_labels.colour }}{% if product.colour %} <span>{{ product.colour }}</span>{% endif %}</h2>
+                <ul class="product-colour-list">
+                    {% for colour in product.colours %}
+                    <li>
+                        {% if colour.selected %}
+                        <span class="product-colour product-option-current" aria-current="true">
+                            <img src="{{ colour.image.url }}" alt=""><span>{{ colour.label }}</span>
+                        </span>
+                        {% else %}
+                        <a class="product-colour" href="{% url 'product-detail' colour.id %}?lang={{ lang }}">
+                            <img src="{{ colour.image.url }}" alt=""><span>{{ colour.label }}</span>
+                        </a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+            {% if product.audiences %}
+            <section class="product-option-group">
+                <h2>{{ catalog_labels.audience }}{% if product.audience %} <span>{{ product.audience }}</span>{% endif %}</h2>
+                <ul class="product-audience-list">
+                    {% for audience in product.audiences %}
+                    <li>
+                        {% if audience.selected %}
+                        <span class="product-audience product-option-current" aria-current="true">{{ audience.label }}</span>
+                        {% else %}
+                        <a class="product-audience" href="{% url 'product-detail' audience.id %}?lang={{ lang }}">{{ audience.label }}</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+            {% if product.sizes or product.size_details %}
+            <section class="product-size-details">
+                {% if product.size_details %}
+                <details class="product-size-guide">
+                    <summary>{{ catalog_labels.size_guide }}</summary>
+                    <div class="product-description">{{ product.size_details|linebreaks }}</div>
+                </details>
+                {% endif %}
+                {% if product.sizes %}
+                <fieldset class="product-size-picker">
+                    <legend>{{ catalog_labels.size_options }}</legend>
+                    <div class="product-size-list">
+                    {% for size in product.sizes %}
+                    <label class="product-size-option">
+                        <input type="radio" name="view-size" value="{{ size.label }}"{% if not size.available %} disabled{% endif %}>
+                        <span class="product-size-tile">
+                            <strong>{{ size.label }}</strong>
+                            <small>{% if size.available %}{{ catalog_labels.available }}{% else %}{{ catalog_labels.unavailable }}{% endif %}</small>
+                        </span>
+                    </label>
+                    {% endfor %}
+                    </div>
+                </fieldset>
+                {% endif %}
+            </section>
+            {% endif %}
+            {% if product.description %}<div class="product-description">{{ product.description|linebreaks }}</div>{% endif %}
+        </div>
+    </article>
+</section>
+{% endblock %}

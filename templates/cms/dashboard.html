@@ -1,0 +1,16 @@
+{% extends 'cms/base.html' %}
+{% block content %}
+<h1>Site administration</h1>
+<ul class="dashboard">
+    <li><a href="{% url 'pages' %}">Edit pages and publish drafts</a></li>
+    <li><a href="{% url 'admin-products' %}">Upload and publish products</a></li>
+    {% if home %}
+    <li><a href="{% url 'page-edit' home.pk %}#homepage-slideshow">Homepage slideshow</a></li>
+    <li><a href="{% url 'page-edit' home.pk %}#shop-photos">Shop photos</a></li>
+    <li><a href="{% url 'page-edit' home.pk %}#brand-photos">Top Brands images</a></li>
+    <li><a href="{% url 'page-edit' home.pk %}#calendar-images">Calendar images</a></li>
+    {% endif %}
+    <li><a href="{% url 'media-library' %}">Manage photos</a></li>
+    <li><a href="{% url 'site-settings' %}">Edit business details and site settings</a></li>
+</ul>
+{% endblock %}

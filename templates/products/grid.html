@@ -1,0 +1,16 @@
+<ul class="product-grid">
+    {% for product in products %}
+    <li>
+        <a class="product-card" href="{% url 'product-detail' product.id %}?lang={{ lang }}">
+            <div class="product-card-media">
+                <img src="{{ product.image.url }}" alt="{{ product.image.alt }}" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card-info">
+                {% if product.brand %}<p class="product-brand">{{ product.brand }}</p>{% endif %}
+                <h3 class="product-card-title">{{ product.display_name }}</h3>
+                {% include 'products/price.html' %}
+            </div>
+        </a>
+    </li>
+    {% endfor %}
+</ul>

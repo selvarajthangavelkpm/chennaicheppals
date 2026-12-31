@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% block content %}
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-royal via-blue-800 to-royal-dark text-white overflow-hidden">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-accent/20 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24{% if hero_slides %} home-hero-with-slides{% endif %}">
+            <div class="home-hero-intro max-w-3xl mx-auto text-center">
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-gold text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-award"></i>
+                    <span>{{ copy.hero_badge }}</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">{{ copy.hero_title }}</h1>
+
+                <!-- Subheadline -->
+                <p class="text-base sm:text-lg lg:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl mx-auto">{{ copy.hero_subtitle }}</p>
+
+                <!-- CTA Buttons -->
+                <div class="home-hero-actions flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="{{ wa.hero }}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-base shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>{{ copy.cta_whatsapp }}</span>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gold hover:bg-yellow-400 text-slate-900 font-bold text-base shadow-lg transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>{{ copy.cta_directions }}</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto pt-6 border-t border-white/15">
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold">{{ copy.stat_est_value }}</p>
+                        <p class="text-[11px] sm:text-xs text-blue-100">{{ copy.stat_est }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold">{{ copy.stat_brands_value }}</p>
+                        <p class="text-[11px] sm:text-xs text-blue-100">{{ copy.stat_brands }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold">{{ copy.stat_quality_value }}</p>
+                        <p class="text-[11px] sm:text-xs text-blue-100">{{ copy.stat_quality }}</p>
+                    </div>
+                </div>
+            </div>
+            {% if hero_slides %}
+            <section class="hero-slideshow" data-hero-slideshow aria-label="{{ slideshow_labels.label }}">
+                <div class="hero-slideshow-frame">
+                    {% for slide in hero_slides %}
+                    <img src="{{ slide.url }}" alt="{{ slide.alt }}" data-hero-slide decoding="async"
+                         {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy" hidden{% endif %}>
+                    {% endfor %}
+                </div>
+                {% if hero_slides|length > 1 %}
+                <div class="hero-slideshow-controls" data-slideshow-controls hidden>
+                    <button type="button" data-slide-step="-1" aria-label="{{ slideshow_labels.previous }}">&#8249;</button>
+                    <span class="hero-slideshow-count" data-slide-count aria-live="off">1 / {{ hero_slides|length }}</span>
+                    <button type="button" data-slide-step="1" aria-label="{{ slideshow_labels.next }}">&#8250;</button>
+                    <button type="button" data-slide-play data-play-label="{{ slideshow_labels.play }}"
+                            data-pause-label="{{ slideshow_labels.pause }}">{{ slideshow_labels.play }}</button>
+                </div>
+                {% endif %}
+            </section>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Top Brands Section -->
+    <section id="brands" class="py-12 sm:py-16 bg-lightbg border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-home-reveal class="text-center mb-8 sm:mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5">{{ copy.brands_kicker }}</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-royal">{{ copy.brands_title }}</h2>
+            </div>
+
+            <div data-home-reveal class="home-brand-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                {% for brand in brands %}
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    {% if brand.image %}
+                    <img class="home-brand-photo" src="{{ brand.image.url }}" alt="{{ brand.image.alt }}" loading="lazy" decoding="async">
+                    {% endif %}
+                    <span class="text-lg sm:text-xl font-black {{ brand.colour }} tracking-tight">{{ brand.name }}{% if brand.show_plus %} <span class="text-royal text-sm">+</span>{% endif %}</span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">{{ brand.caption }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section id="products" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-home-reveal class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-accent mb-2">{{ copy.prod_kicker }}</p>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-royal mb-3">{{ copy.prod_title }}</h2>
+                <p class="text-sm sm:text-base text-slate-600">{{ copy.prod_subtitle }}</p>
+            </div>
+            {% if not fallback %}
+            <div data-home-reveal class="home-catalog">
+                {% if products %}
+                    {% include 'products/grid.html' %}
+                {% else %}
+                    <p class="catalog-empty">{{ catalog_labels.empty }}</p>
+                {% endif %}
+                <a class="catalog-button" href="{% url 'catalog' %}?lang={{ lang }}">{{ catalog_labels.browse }}</a>
+            </div>
+            {% endif %}
+
+            <div data-home-reveal class="home-category-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                <!-- Card 1: Branded Cheppals & Sandals -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-royal/10 text-royal flex items-center justify-center text-xl mb-4 group-hover:bg-royal group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ copy.cat1_title }}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">{{ copy.cat1_desc }}</p>
+                    <a href="{{ wa.cat1 }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>{{ copy.btn_check_wa }}</span>
+                    </a>
+                </div>
+
+                <!-- Card 2: Ortho & Medical Cheppals -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ copy.cat2_title }}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">{{ copy.cat2_desc }}</p>
+                    <a href="{{ wa.cat2 }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>{{ copy.btn_check_wa }}</span>
+                    </a>
+                </div>
+
+                <!-- Card 3: School & College Essentials -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-gold group-hover:text-slate-900 transition-colors">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ copy.cat3_title }}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">{{ copy.cat3_desc }}</p>
+                    <a href="{{ wa.cat3 }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>{{ copy.btn_check_wa }}</span>
+                    </a>
+                </div>
+
+                <!-- Card 4: Accessories -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">{{ copy.cat4_title }}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">{{ copy.cat4_desc }}</p>
+                    <a href="{{ wa.cat4 }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>{{ copy.btn_check_wa }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Journey & 6-Year Calendar Archive -->
+    <section id="story" class="py-14 sm:py-20 bg-lightbg border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- About Us Banner -->
+            <div data-home-reveal class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/60 mb-12 sm:mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold/25 text-amber-800 text-xs font-bold mb-3">{{ copy.story_badge }}</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-royal mb-4">{{ copy.story_title }}</h2>
+                        <p class="text-slate-600 leading-relaxed mb-4">{{ copy.story_desc }}</p>
+                        <blockquote class="pl-4 border-l-4 border-accent italic text-slate-800 font-medium text-sm sm:text-base mb-5">
+                            "<span>{{ copy.story_quote }}</span>"
+                        </blockquote>
+                        <p class="text-xs sm:text-sm text-slate-500">
+                            <strong class="text-slate-700">{{ copy.main_branch_label }}</strong> {{ copy.branch_name }} (<a href="tel:{{ site.branch_phone }}" class="text-royal font-semibold hover:underline">{{ site.branch_phone }}</a>)
+                        </p>
+                    </div>
+
+                    <!-- Storefront Photo Showcase -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <button class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100 cursor-pointer" type="button" data-image-preview>
+                            <img src="{{ images.front.url }}" alt="{{ images.front.alt }}" class="w-full h-40 sm:h-48 object-cover hover:scale-105 transition-transform duration-300">
+                            <p class="text-[11px] font-semibold text-center text-slate-600 py-2 bg-white">{{ copy.photo_front }}</p>
+                        </button>
+                        <button class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100 cursor-pointer" type="button" data-image-preview>
+                            <img src="{{ images.interior.url }}" alt="{{ images.interior.alt }}" class="w-full h-40 sm:h-48 object-cover hover:scale-105 transition-transform duration-300">
+                            <p class="text-[11px] font-semibold text-center text-slate-600 py-2 bg-white">{{ copy.photo_inside }}</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 6-Year Calendar Archive -->
+            <div data-home-reveal class="text-center mb-8 sm:mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5">{{ copy.cal_kicker }}</p>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-royal mb-2">{{ copy.cal_title }}</h3>
+                <p class="text-sm text-slate-600">{{ copy.cal_subtitle }}</p>
+            </div>
+
+            <div data-home-reveal class="home-calendar-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Calendar Cards generated cleanly -->
+{% for calendar in calendars %}
+                <button type="button" data-image-preview class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img src="{{ calendar.url }}" alt="{{ calendar.alt }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">{{ calendar.year }}</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+{% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

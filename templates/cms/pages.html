@@ -1,0 +1,13 @@
+{% extends 'cms/base.html' %}
+{% block title %}Pages{% endblock %}
+{% block content %}
+<h1>Pages</h1>
+<ul class="rows">
+    {% for page in pages %}
+        <li><a href="{% url 'page-edit' page.pk %}">{{ page.slug }}</a>
+        <span>{% if page.archived_at %}Archived{% elif page.published_revision_id %}Published{% else %}Draft{% endif %}</span></li>
+    {% endfor %}
+</ul>
+<h2>Create a page</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Create page</button></form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% if product.mrp is not None or product.shop_price is not None %}
+<div class="product-prices">
+    {% if product.mrp is not None %}
+        <span class="product-mrp">{{ catalog_labels.mrp }}
+            {% if product.shop_price is not None and product.shop_price < product.mrp %}
+                <s>₹{{ product.mrp|floatformat:"2u" }}</s>
+            {% else %}
+                ₹{{ product.mrp|floatformat:"2u" }}
+            {% endif %}
+        </span>
+    {% endif %}
+    {% if product.shop_price is not None %}
+        <strong>{{ catalog_labels.shop_price }} ₹{{ product.shop_price|floatformat:"2u" }}</strong>
+    {% endif %}
+</div>
+{% endif %}
+{% if product.stock_label %}
+    <p class="product-stock{% if product.out_of_stock %} product-stock-unavailable{% endif %}">{{ product.stock_label }}</p>
+{% endif %}

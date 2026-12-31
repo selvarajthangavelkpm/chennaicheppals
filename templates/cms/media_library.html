@@ -1,0 +1,16 @@
+{% extends 'cms/base.html' %}
+{% block title %}Media{% endblock %}
+{% block content %}
+<h1>Media</h1>
+<form method="post" enctype="multipart/form-data" class="editor">
+    {% csrf_token %}{{ form.as_p }}<button>Upload image</button>
+</form>
+<h2>Library</h2>
+<ul class="rows">
+    {% for item in items %}
+    <li><img class="thumb" src="{% url 'private-media' item.pk %}" alt="{{ item.alt_en }}">
+        <a href="{% url 'media-edit' item.pk %}">{{ item.original_name }}</a>
+        <span>{{ item.width }} × {{ item.height }}</span></li>
+    {% empty %}<li>No images uploaded.</li>{% endfor %}
+</ul>
+{% endblock %}

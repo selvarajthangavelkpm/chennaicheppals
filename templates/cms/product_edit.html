@@ -1,0 +1,55 @@
+{% extends 'cms/base.html' %}
+{% block title %}{% if product %}Edit product{% else %}Add a product{% endif %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'admin-products' %}">&larr; Products</a></p>
+<h1>{% if product %}Edit {{ product.name_en }}{% else %}Add a product{% endif %}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if product %}
+<p>{{ product.get_status_display }}</p>
+<img class="preview" src="{% url 'private-media' product.image_id %}" alt="">
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="editor">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.version.errors }}
+    {{ form.intent.errors }}
+    {{ form.version }}
+    {% if form.gallery %}
+    <section class="product-gallery-admin">
+        <h2>Additional photos</h2>
+        <ul class="rows">
+            {% for photo in form.gallery %}
+            <li><img class="thumb" src="{% url 'private-media' photo.media_id %}" alt="">
+                {{ photo.media.original_name }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    {% for field in form.visible_fields %}
+        <div>
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}<span class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</span>{% endif %}
+            {{ field.errors }}
+        </div>
+    {% endfor %}
+    <div class="actions">
+        {% if product.status == 'published' %}
+        <button name="intent" value="save">Save changes</button>
+        {% else %}
+        <button name="intent" value="save">{% if product.status == 'hidden' %}Save changes{% else %}Save draft{% endif %}</button>
+        <button name="intent" value="publish">Publish product</button>
+        {% endif %}
+    </div>
+</form>
+{% if product.status == 'published' %}
+<div class="actions">
+    <a href="{% url 'product-detail' product.pk %}">View public product</a>
+    <form method="post" action="{% url 'product-hide' product.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="version" value="{{ product.version }}">
+        <button>Hide product</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

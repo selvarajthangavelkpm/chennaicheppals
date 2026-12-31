@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="catalog-section">
+    <h1>{{ catalog_labels.title }}</h1>
+    {% if products %}
+        {% include 'products/grid.html' %}
+    {% else %}
+        <p class="catalog-empty">{{ catalog_labels.empty }}</p>
+    {% endif %}
+    {% if catalog_page.has_other_pages %}
+    <nav class="catalog-pagination" aria-label="{{ catalog_labels.pagination }}">
+        {% if catalog_page.has_previous %}<a href="?lang={{ lang }}&amp;page={{ catalog_page.previous_page_number }}">{{ catalog_labels.previous }}</a>{% endif %}
+        <span>{{ catalog_page.number }} / {{ catalog_page.paginator.num_pages }}</span>
+        {% if catalog_page.has_next %}<a href="?lang={{ lang }}&amp;page={{ catalog_page.next_page_number }}">{{ catalog_labels.next }}</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

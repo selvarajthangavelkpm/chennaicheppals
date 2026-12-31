@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Site administration{% endblock %} | Chennai Cheppals</title>
+    <link rel="stylesheet" href="{% static 'cms/admin.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}">Chennai Cheppals</a>
+        {% if request.user.is_authenticated %}
+        <nav aria-label="Admin">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'pages' %}">Pages</a>
+            <a href="{% url 'admin-products' %}">Products</a>
+            <a href="{% url 'media-library' %}">Media</a>
+            <a href="{% url 'site-settings' %}">Settings</a>
+            <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button>Log out</button></form>
+        </nav>
+        {% endif %}
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

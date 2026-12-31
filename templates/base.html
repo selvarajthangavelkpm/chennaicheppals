@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    <!-- Open Graph (OG) Meta Tags for WhatsApp, Instagram & Facebook Previews -->
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ social_image }}">
+    <meta name="description" content="{{ description }}">
+
+    <!-- Google Fonts: Poppins & Noto Sans Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'cms/tailwind.css' %}">
+<link rel="stylesheet" href="{% static 'cms/site.css' %}">
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden">
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Brand Name -->
+                <a href="/?lang={{ lang }}#home" class="flex items-center gap-2.5 sm:gap-3 group">
+                    <div id="headerLogoContainer" class="flex items-center justify-center rounded-xl shadow-md {% if logo %}site-logo-frame{% else %}w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-royal to-blue-600{% endif %}">
+                        {% if logo %}<img src="{{ logo.url }}" alt="{{ logo.alt }}" class="site-logo-image">{% else %}
+                        <!-- Custom Winged Footwear Inline SVG Icon (Fallback) -->
+                        <svg id="siteLogoHeaderFallback" class="w-6 h-6 sm:w-7 sm:h-7 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.5 12c-1.5 0-2.5.8-3.8 1.5C13.8 14.6 11.5 15 8.5 15H4c-1.1 0-2 .9-2 2s.9 2 2 2h12c3.3 0 6-2.7 6-6 0-.6-.4-1-1-1h-1.5zM6 12c2.2 0 4.5-.8 6.5-2 1.8-1.1 3.7-2 5.5-2 1 0 1.8-.4 2.3-1-.5-1.2-1.8-2-3.3-2-2.2 0-4.2 1-6.2 2.2C8.9 8.4 7 9 5 9c-1.1 0-2 .9-2 2s.9 1 3 1z"/>
+                        </svg>{% endif %}
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-extrabold text-royal tracking-tight">{{ site.brand_name }}</span>
+                        <span class="block text-[11px] sm:text-xs font-semibold text-accent font-tamil">{{ site.brand_sub }}</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="/?lang={{ lang }}#home" class="hover:text-royal transition-colors">{{ copy.nav_home }}</a>
+                    <a href="/?lang={{ lang }}#brands" class="hover:text-royal transition-colors">{{ copy.nav_brands }}</a>
+                    <a href="{% if fallback %}/?lang={{ lang }}#products{% else %}{% url 'catalog' %}?lang={{ lang }}{% endif %}" class="hover:text-royal transition-colors">{{ copy.nav_products }}</a>
+                    <a href="/?lang={{ lang }}#story" class="hover:text-royal transition-colors">{{ copy.nav_story }}</a>
+                {% for link in nav_pages %}<a href="{% url 'public-page' link.slug %}?lang={{ lang }}">{{ link.title }}</a>{% endfor %}
+                </nav>
+                <!-- Action Buttons: Language Toggle, Admin Gear & WhatsApp -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="{{ language_url }}" data-language-link class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-200 bg-lightbg hover:bg-slate-200 text-xs sm:text-sm font-semibold text-royal transition-colors flex items-center gap-1.5 cursor-pointer" aria-label="Toggle Language">
+                        <i class="fa-solid fa-language text-accent"></i>
+                        <span>{{ switch_label }}</span>
+                    </a>
+                    {% if not fallback %}<a href="{% url 'dashboard' %}" class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-200 bg-lightbg hover:bg-slate-200 text-slate-600 hover:text-royal flex items-center justify-center transition-colors cursor-pointer" title="Admin / Manage Photos" aria-label="Admin Photo Manager">
+                        <i class="fa-solid fa-gear"></i>
+                    </a>{% endif %}
+                    <a href="{{ wa.header }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold shadow-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>{{ copy.btn_whatsapp_us }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+{% if preview %}<p class="bg-amber-100 p-3 text-center font-semibold">Draft preview</p>{% endif %}
+{% if nav_pages or not fallback %}
+<nav class="md:hidden flex flex-wrap gap-4 px-4 py-2 text-sm bg-white" aria-label="Pages">
+    {% if not fallback %}<a href="{% url 'catalog' %}?lang={{ lang }}" class="text-royal">{{ copy.nav_products }}</a>{% endif %}
+    {% for link in nav_pages %}<a href="{% url 'public-page' link.slug %}?lang={{ lang }}" class="text-royal">{{ link.title }}</a>{% endfor %}
+</nav>
+{% endif %}
+<main>{% block content %}{% endblock %}</main>
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-slate-900 text-slate-200 pt-14 sm:pt-18 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+                <!-- Address & Contact Details -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="flex items-center justify-center rounded-xl shadow {% if logo %}site-logo-frame{% else %}w-11 h-11 bg-royal{% endif %}">
+                            {% if logo %}<img src="{{ logo.url }}" alt="{{ logo.alt }}" class="site-logo-image">{% else %}
+                            <i class="fa-solid fa-shoe-prints text-gold text-lg"></i>{% endif %}
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-white leading-tight">{{ site.footer_brand }}</h3>
+                            <p class="text-gold font-tamil text-sm font-medium">{{ site.brand_sub }}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6 mt-2">{{ copy.footer_tagline }}</p>
+                    <p class="text-sm text-slate-300">{{ site.address }}</p>
+                    <a href="tel:{{ site.phone }}" class="mt-2 inline-block font-semibold text-gold">{{ site.phone }}</a>
+                </div>
+                <!-- Visiting Card & Map Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Shop Visiting Card Frame -->
+                    <div class="bg-slate-800/80 rounded-2xl p-4 sm:p-5 border border-slate-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-id-card text-gold"></i>
+                                <h4 class="text-white font-bold text-sm sm:text-base">{{ copy.visiting_card_title }}</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                
+                                <a href="{{ images.card.url }}" download class="px-3 py-1.5 rounded-lg bg-royal hover:bg-blue-600 text-xs font-semibold text-white transition-colors">
+                                    <i class="fa-solid fa-download mr-1"></i> <span>{{ copy.btn_download }}</span>
+                                </a>
+                            </div>
+                        </div>
+                        <button class="rounded-xl overflow-hidden bg-slate-900 border border-slate-700 cursor-pointer" type="button" data-image-preview><img src="{{ images.card.url }}" alt="{{ images.card.alt }}" class="w-full h-44 sm:h-52 object-contain bg-slate-900 hover:opacity-95 transition-opacity"></button>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-slate-700 bg-slate-800 relative flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <i class="fa-solid fa-map-location-dot text-4xl text-gold mb-3"></i>
+                            <h4 class="text-white font-bold text-lg mb-1">{{ copy.map_title }}</h4>
+                            <p class="text-slate-400 text-sm mb-4">{{ copy.pin_label }}</p>
+                            <a href="{{ site.map_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-600 text-white text-sm font-semibold transition-colors">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>{{ copy.btn_open_maps }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>&copy; {% now "Y" %} {{ site.brand_name }}</p>
+                <div class="flex items-center gap-4">
+                    <span>{{ copy.trusted_label }}</span>
+                    {% if not fallback %}<a href="{% url 'dashboard' %}" class="text-slate-400 hover:text-gold transition-colors flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-lock text-[10px]"></i>
+                        <span>Admin / Manage Photos</span>
+                    </a>{% endif %}
+                </div>
+            </div>
+        </div>
+    </footer>
+<dialog id="image-preview">
+    <form method="dialog"><button type="submit">Close</button></form>
+    <h2></h2>
+    <img alt="">
+</dialog>
+<script defer src="{% static 'cms/site.js' %}"></script>
+</body>
+</html>

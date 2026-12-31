@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Cheppals (சென்னை செப்பல்ஸ்) | Vanavasi, Salem</title>
+
+    <!-- Open Graph (OG) Meta Tags for WhatsApp, Instagram & Facebook Previews -->
+    <meta property="og:title" content="Chennai Cheppals (சென்னை செப்பல்ஸ்) — Vanavasi, Salem">
+    <meta property="og:description" content="Trusted footwear & accessories store since 15.10.2021. VKC, Walkaroo, Paragon, Walkmate, Indus, Sparx, Ortho Cheppals, School Shoes & Bags.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://placehold.co/1200x630/0047AB/FFFFFF?text=Chennai+Cheppals+Vanavasi">
+    <meta name="description" content="Chennai Cheppals in Vanavasi, Salem (636457). Branded footwear, ortho/medical cheppals, school shoes, bags, belts & socks since 2021.">
+
+    <!-- Google Fonts: Poppins & Noto Sans Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: '#0047AB',
+                        'royal-dark': '#003380',
+                        accent: '#FF4500',
+                        gold: '#FFC107',
+                        lightbg: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'Noto Sans Tamil', 'sans-serif'],
+                        tamil: ['Noto Sans Tamil', 'Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Brand Name -->
+                <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group">
+                    <div id="headerLogoContainer" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-royal to-blue-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+                        <img id="siteLogoHeader" src="" alt="Chennai Cheppals Logo" class="hidden w-full h-full object-cover">
+                        <!-- Custom Winged Footwear Inline SVG Icon (Fallback) -->
+                        <svg id="siteLogoHeaderFallback" class="w-6 h-6 sm:w-7 sm:h-7 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.5 12c-1.5 0-2.5.8-3.8 1.5C13.8 14.6 11.5 15 8.5 15H4c-1.1 0-2 .9-2 2s.9 2 2 2h12c3.3 0 6-2.7 6-6 0-.6-.4-1-1-1h-1.5zM6 12c2.2 0 4.5-.8 6.5-2 1.8-1.1 3.7-2 5.5-2 1 0 1.8-.4 2.3-1-.5-1.2-1.8-2-3.3-2-2.2 0-4.2 1-6.2 2.2C8.9 8.4 7 9 5 9c-1.1 0-2 .9-2 2s.9 1 3 1z"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-extrabold text-royal tracking-tight" data-i18n="brand_name">Chennai Cheppals</span>
+                        <span class="block text-[11px] sm:text-xs font-semibold text-accent font-tamil" data-i18n="brand_sub">சென்னை செப்பல்ஸ் • வனவாசி</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#home" class="hover:text-royal transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#brands" class="hover:text-royal transition-colors" data-i18n="nav_brands">Brands</a>
+                    <a href="#products" class="hover:text-royal transition-colors" data-i18n="nav_products">Products</a>
+                    <a href="#story" class="hover:text-royal transition-colors" data-i18n="nav_story">Story &amp; Calendars</a>
+                <!-- Action Buttons: Language Toggle, Admin Gear & WhatsApp -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-slate-200 bg-lightbg hover:bg-slate-200 text-xs sm:text-sm font-semibold text-royal transition-colors flex items-center gap-1.5 cursor-pointer" aria-label="Toggle Language">
+                        <i class="fa-solid fa-language text-accent"></i>
+                        <span id="langLabel">தமிழ்</span>
+                    </button>
+                    <button onclick="openAdminModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-200 bg-lightbg hover:bg-slate-200 text-slate-600 hover:text-royal flex items-center justify-center transition-colors cursor-pointer" title="Admin / Manage Photos" aria-label="Admin Photo Manager">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    <a href="https://wa.me/918281665828?text=Hi%20Chennai%20Cheppals%2C%20I%20saw%20your%20website%20and%20want%20to%20enquire." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold shadow-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span data-i18n="btn_whatsapp_us">WhatsApp Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-royal via-blue-800 to-royal-dark text-white overflow-hidden">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-accent/20 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-gold text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-award"></i>
+                    <span data-i18n="hero_badge">5+ Years in Vanavasi | 100% Genuine Brands</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5" data-i18n="hero_title">
+                    Step into Comfort &amp; Style at Chennai Cheppals
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-base sm:text-lg lg:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl mx-auto" data-i18n="hero_subtitle">
+                    Serving Vanavasi &amp; Salem since 15.10.2021 with top branded footwear, ortho care, and school/college essentials for the whole family.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="https://wa.me/918281665828?text=Hello%20Chennai%20Cheppals%2C%20I%20would%20like%20to%20check%20available%20models." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-base shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span data-i18n="cta_whatsapp">Chat on WhatsApp</span>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gold hover:bg-yellow-400 text-slate-900 font-bold text-base shadow-lg transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span data-i18n="cta_directions">Get Directions</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto pt-6 border-t border-white/15">
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold">2021</p>
+                        <p class="text-[11px] sm:text-xs text-blue-100" data-i18n="stat_est">Established</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold">6+</p>
+                        <p class="text-[11px] sm:text-xs text-blue-100" data-i18n="stat_brands">Top Brands</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold">100%</p>
+                        <p class="text-[11px] sm:text-xs text-blue-100" data-i18n="stat_quality">Genuine Quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Brands Section -->
+    <section id="brands" class="py-12 sm:py-16 bg-lightbg border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5" data-i18n="brands_kicker">100% Original Products</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-royal" data-i18n="brands_title">Top Brands We Carry</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    <span class="text-lg sm:text-xl font-black text-red-600 tracking-tight">VKC Pride</span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">For the whole family</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    <span class="text-lg sm:text-xl font-black text-orange-500 tracking-tight">Walkaroo</span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">Everyday Comfort</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    <span class="text-lg sm:text-xl font-black text-rose-600 tracking-tight">Paragon</span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">Trusted Durability</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    <span class="text-lg sm:text-xl font-black text-emerald-600 tracking-tight">Walkmate</span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">Soft &amp; Stylish</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    <span class="text-lg sm:text-xl font-black text-indigo-700 tracking-tight">Indus</span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">Quality Footwear</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-royal/30 transition-all">
+                    <span class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Sparx <span class="text-royal text-sm">+</span></span>
+                    <span class="text-[10px] text-slate-500 mt-0.5 font-medium">Sports &amp; Extras</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section id="products" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-accent mb-2" data-i18n="prod_kicker">Shop Collections</p>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-royal mb-3" data-i18n="prod_title">Everything Your Family Needs</h2>
+                <p class="text-sm sm:text-base text-slate-600" data-i18n="prod_subtitle">Tap any category below to check the latest models, sizes, and prices directly on WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                <!-- Card 1: Branded Cheppals & Sandals -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-royal/10 text-royal flex items-center justify-center text-xl mb-4 group-hover:bg-royal group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="cat1_title">Branded Cheppals &amp; Sandals</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow" data-i18n="cat1_desc">
+                        Latest models for Men, Women &amp; Kids. Daily wear, festive sandals, flip-flops, and sturdy outdoor footwear.
+                    </p>
+                    <a href="https://wa.me/918281665828?text=Hi%20Chennai%20Cheppals%2C%20I%20am%20interested%20in%20Branded%20Cheppals%20%26%20Sandals." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span data-i18n="btn_check_wa">Check Availability</span>
+                    </a>
+                </div>
+
+                <!-- Card 2: Ortho & Medical Cheppals -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="cat2_title">Ortho &amp; Medical Cheppals</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow" data-i18n="cat2_desc">
+                        Extra-soft, doctor-recommended comfort footwear specially designed for seniors, heel pain relief, and diabetic foot care.
+                    </p>
+                    <a href="https://wa.me/918281665828?text=Hi%20Chennai%20Cheppals%2C%20I%20am%20interested%20in%20Ortho%20%26%20Medical%20Cheppals." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span data-i18n="btn_check_wa">Check Availability</span>
+                    </a>
+                </div>
+
+                <!-- Card 3: School & College Essentials -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-gold group-hover:text-slate-900 transition-colors">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="cat3_title">School &amp; College Essentials</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow" data-i18n="cat3_desc">
+                        Durable black &amp; white school shoes, spacious school bags, trendy college backpacks, and insulated lunch bags.
+                    </p>
+                    <a href="https://wa.me/918281665828?text=Hi%20Chennai%20Cheppals%2C%20I%20am%20interested%20in%20School%20Shoes%20and%20Bags." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span data-i18n="btn_check_wa">Check Availability</span>
+                    </a>
+                </div>
+
+                <!-- Card 4: Accessories -->
+                <div class="bg-lightbg rounded-2xl p-6 border border-slate-200/70 flex flex-col h-full hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="cat4_title">Accessories &amp; More</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow" data-i18n="cat4_desc">
+                        Quality cotton socks for school &amp; office, durable leather-finish belts, and everyday footwear care essentials.
+                    </p>
+                    <a href="https://wa.me/918281665828?text=Hi%20Chennai%20Cheppals%2C%20I%20am%20interested%20in%20Socks%2C%20Belts%20%26%20Accessories." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-green-600 text-green-700 hover:text-white border border-green-200 hover:border-green-600 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span data-i18n="btn_check_wa">Check Availability</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Journey & 6-Year Calendar Archive -->
+    <section id="story" class="py-14 sm:py-20 bg-lightbg border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- About Us Banner -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/60 mb-12 sm:mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold/25 text-amber-800 text-xs font-bold mb-3" data-i18n="story_badge">Launched 15.10.2021</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-royal mb-4" data-i18n="story_title">Our Journey in Vanavasi</h2>
+                        <p class="text-slate-600 leading-relaxed mb-4" data-i18n="story_desc">
+                            Since opening our doors on October 15, 2021, Chennai Cheppals has proudly served families across Vanavasi and Salem with honest pricing, genuine brands, and warm hospitality.
+                        </p>
+                        <blockquote class="pl-4 border-l-4 border-accent italic text-slate-800 font-medium text-sm sm:text-base mb-5">
+                            "<span data-i18n="story_quote">Every customer is the foundation of our growth.</span>"
+                            <span class="block text-xs font-tamil text-accent not-italic mt-1">ஒவ்வொரு வாடிக்கையாளர்களும் எங்களின் வளர்ச்சிக்கு முதன்மையானவர்கள்...</span>
+                        </blockquote>
+                        <p class="text-xs sm:text-sm text-slate-500">
+                            <strong class="text-slate-700" data-i18n="main_branch_label">Our Main Branch:</strong> Chennai Shoe Mart, Komarapalayam (Ph: <a href="tel:+919688333039" class="text-royal font-semibold hover:underline">96883 33039</a>)
+                        </p>
+                    </div>
+
+                    <!-- Storefront Photo Showcase -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100 cursor-pointer" onclick="openImageModal(document.getElementById('storeFrontImg').src, 'Shop Front View')">
+                            <img id="storeFrontImg" src="https://placehold.co/600x450/0047AB/FFFFFF?text=Shop+Front+View" alt="Chennai Cheppals Front View" class="w-full h-40 sm:h-48 object-cover hover:scale-105 transition-transform duration-300">
+                            <p class="text-[11px] font-semibold text-center text-slate-600 py-2 bg-white" data-i18n="photo_front">Shop Front View</p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100 cursor-pointer" onclick="openImageModal(document.getElementById('storeInsideImg').src, 'Footwear Display')">
+                            <img id="storeInsideImg" src="https://placehold.co/600x450/FF4500/FFFFFF?text=Inside+Collections" alt="Chennai Cheppals Interior Shelves" class="w-full h-40 sm:h-48 object-cover hover:scale-105 transition-transform duration-300">
+                            <p class="text-[11px] font-semibold text-center text-slate-600 py-2 bg-white" data-i18n="photo_inside">Footwear Display</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 6-Year Calendar Archive -->
+            <div class="text-center mb-8 sm:mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5" data-i18n="cal_kicker">Annual Tradition</p>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-royal mb-2" data-i18n="cal_title">6-Year Calendar Archive (2022–2027)</h3>
+                <p class="text-sm text-slate-600" data-i18n="cal_subtitle">Tap any year to preview our annual shop calendar.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Calendar Cards generated cleanly -->
+                <button onclick="openCalendarModal('2022')" class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img id="calImg2022" src="https://placehold.co/300x400/FFC107/003380?text=Calendar+2022" alt="2022 Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">2022</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+
+                <button onclick="openCalendarModal('2023')" class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img id="calImg2023" src="https://placehold.co/300x400/0047AB/FFFFFF?text=Calendar+2023" alt="2023 Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">2023</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+
+                <button onclick="openCalendarModal('2024')" class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img id="calImg2024" src="https://placehold.co/300x400/FF4500/FFFFFF?text=Calendar+2024" alt="2024 Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">2024</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+
+                <button onclick="openCalendarModal('2025')" class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img id="calImg2025" src="https://placehold.co/300x400/1E3A8A/FFC107?text=Calendar+2025" alt="2025 Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">2025</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+
+                <button onclick="openCalendarModal('2026')" class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img id="calImg2026" src="https://placehold.co/300x400/991B1B/FFFFFF?text=Calendar+2026" alt="2026 Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">2026</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+
+                <button onclick="openCalendarModal('2027')" class="group bg-white rounded-2xl p-2 shadow-sm border border-slate-200 hover:border-royal hover:shadow-md transition-all text-left cursor-pointer">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                        <img id="calImg2027" src="https://placehold.co/300x400/0047AB/FFC107?text=Calendar+2027" alt="2027 Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="flex items-center justify-between px-1 pb-1">
+                        <span class="font-bold text-slate-800">2027</span>
+                        <i class="fa-solid fa-expand text-xs text-royal"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-slate-900 text-slate-200 pt-14 sm:pt-18 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-slate-800">
+                <!-- Address & Contact Details -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-11 h-11 rounded-xl bg-royal flex items-center justify-center overflow-hidden shadow">
+                            <img id="siteLogoFooter" src="" alt="Chennai Cheppals Logo" class="hidden w-full h-full object-cover">
+                            <i id="siteLogoFooterFallback" class="fa-solid fa-shoe-prints text-gold text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-white leading-tight" data-i18n="footer_brand">Chennai Cheppals</h3>
+                            <p class="text-gold font-tamil text-sm font-medium">சென்னை செப்பல்ஸ் — வனவாசி</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6 mt-2" data-i18n="footer_tagline">Quality Footwear &amp; Accessories for the Whole Family — Trusted Since 2021.</p>
+                                <p class="text-xs text-slate-400 font-tamil mt-1">மேற்கு வனவாசி கைத்தறி நெசவாளர் கூட்டுறவு சங்கம் அருகில், 61-2, திரௌபதியம்மன் கோவில் தெரு, வனவாசி - 636457.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                <!-- Visiting Card & Map Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Shop Visiting Card Frame -->
+                    <div class="bg-slate-800/80 rounded-2xl p-4 sm:p-5 border border-slate-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-id-card text-gold"></i>
+                                <h4 class="text-white font-bold text-sm sm:text-base" data-i18n="visiting_card_title">Official Visiting Card</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openImageModal(document.getElementById('visitingCardImg').src, 'Chennai Cheppals — Visiting Card')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> <span data-i18n="btn_zoom">Zoom</span>
+                                </button>
+                                <a id="downloadVisitingCard" href="https://placehold.co/900x500/FFC107/0047AB?text=Chennai+Cheppals+Visiting+Card" download="chennai-cheppals-visiting-card.png" class="px-3 py-1.5 rounded-lg bg-royal hover:bg-blue-600 text-xs font-semibold text-white transition-colors">
+                                    <i class="fa-solid fa-download mr-1"></i> <span data-i18n="btn_download">Save</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-700 cursor-pointer" onclick="openImageModal(document.getElementById('visitingCardImg').src, 'Chennai Cheppals — Visiting Card')">
+                            <img id="visitingCardImg" src="https://placehold.co/900x500/FFC107/0047AB?text=Chennai+Cheppals+Visiting+Card" alt="Chennai Cheppals Visiting Card" class="w-full h-44 sm:h-52 object-contain bg-slate-900 hover:opacity-95 transition-opacity">
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-slate-700 bg-slate-800 relative flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <i class="fa-solid fa-map-location-dot text-4xl text-gold mb-3"></i>
+                            <h4 class="text-white font-bold text-lg mb-1" data-i18n="map_title">Find Us in Vanavasi, Salem</h4>
+                            <p class="text-slate-400 text-sm mb-4">Pincode: 636457, Tamil Nadu</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Vanavasi+Salem+Tamil+Nadu+636457" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-600 text-white text-sm font-semibold transition-colors">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span data-i18n="btn_open_maps">Open in Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>&copy; <span id="currentYear">2026</span> Chennai Cheppals, Vanavasi. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <span>Trusted Since 15.10.2021</span>
+                    <button onclick="openAdminModal()" class="text-slate-400 hover:text-gold transition-colors flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-lock text-[10px]"></i>
+                        <span>Admin / Manage Photos</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Calendar / Image Preview Modal -->
+    <div id="calendarModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCalendarModal(event)">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+                <h4 class="font-bold text-royal text-lg" id="modalYearTitle">Chennai Cheppals</h4>
+                <button onclick="closeCalendarModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-lightbg">
+                <img id="modalCalImg" src="" alt="Preview" class="w-full rounded-xl shadow-sm object-contain max-h-[65vh] mx-auto">
+                <p class="text-center text-xs text-slate-500 mt-3">Tip: Upload your own photo anytime via Admin / Manage Photos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Photo Manager Modal -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeAdminModal(event)">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-royal text-white">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-screwdriver-wrench text-gold"></i>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg leading-tight">Admin — Photo Manager</h3>
+                        <p class="text-[11px] text-blue-100">Upload logo, visiting card, kadai photos &amp; calendars</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- PIN Gate -->
+            <div id="adminPinGate" class="p-6 sm:p-8 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-royal/10 text-royal flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h4 class="font-bold text-slate-900 text-lg mb-1">Owner Login</h4>
+                <p class="text-sm text-slate-500 mb-5">Enter your 4-digit Admin PIN to edit website photos.<br><span class="text-xs text-accent font-semibold">(Default PIN: 1234)</span></p>
+                <div class="max-w-xs mx-auto flex flex-col gap-3">
+                    <input type="password" id="adminPinInput" maxlength="8" placeholder="Enter PIN (e.g. 1234)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg tracking-widest font-bold focus:outline-none focus:ring-2 focus:ring-royal">
+                    <p id="adminPinError" class="hidden text-xs text-red-600 font-semibold">Incorrect PIN. Please try 1234.</p>
+                    <button onclick="verifyAdminPin()" class="w-full py-3 rounded-xl bg-royal hover:bg-royal-dark text-white font-bold transition-colors cursor-pointer">
+                        Unlock Photo Manager
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard Content -->
+            <div id="adminDashboard" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 bg-lightbg space-y-6">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-amber-600"></i>
+                    <p>Uploaded photos are saved automatically in your browser (<strong>localStorage</strong>) and update the live site immediately.</p>
+                </div>
+
+                <!-- Brand & Shop Photos -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">1. Brand &amp; Kadai Photos</h4>
+                    <div id="adminBrandSlots" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Annual Calendars -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">2. Annual Calendars (2022–2027)</h4>
+                    <div id="adminCalendarSlots" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Change PIN & Reset Controls -->
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button onclick="resetAllImages()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition-colors cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset All to Defaults
+                    </button>
+                    <button onclick="closeAdminModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-royal hover:bg-royal-dark text-white text-sm font-bold transition-colors cursor-pointer">
+                        Done &amp; View Website
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Language Toggle, Admin Photo Manager, Modal & Year -->
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Storage Keys & Default Placeholders
+        const STORAGE_KEY_IMAGES = 'cc_site_images_v1';
+        const DEFAULT_PIN = '1234';
+
+        const IMAGE_SLOTS = [
+            { id: 'logo', label: 'Shop Logo', group: 'brand', defaultSrc: '' },
+            { id: 'visitingCard', label: 'Visiting Card', group: 'brand', defaultSrc: 'https://placehold.co/900x500/FFC107/0047AB?text=Chennai+Cheppals+Visiting+Card' },
+            { id: 'storeFront', label: 'Kadai Front View', group: 'brand', defaultSrc: 'https://placehold.co/600x450/0047AB/FFFFFF?text=Shop+Front+View' },
+            { id: 'storeInside', label: 'Kadai Inside View', group: 'brand', defaultSrc: 'https://placehold.co/600x450/FF4500/FFFFFF?text=Inside+Collections' },
+            { id: 'cal2022', label: 'Calendar 2022', group: 'cal', defaultSrc: 'https://placehold.co/300x400/FFC107/003380?text=Calendar+2022' },
+            { id: 'cal2023', label: 'Calendar 2023', group: 'cal', defaultSrc: 'https://placehold.co/300x400/0047AB/FFFFFF?text=Calendar+2023' },
+            { id: 'cal2024', label: 'Calendar 2024', group: 'cal', defaultSrc: 'https://placehold.co/300x400/FF4500/FFFFFF?text=Calendar+2024' },
+            { id: 'cal2025', label: 'Calendar 2025', group: 'cal', defaultSrc: 'https://placehold.co/300x400/1E3A8A/FFC107?text=Calendar+2025' },
+            { id: 'cal2026', label: 'Calendar 2026', group: 'cal', defaultSrc: 'https://placehold.co/300x400/991B1B/FFFFFF?text=Calendar+2026' },
+            { id: 'cal2027', label: 'Calendar 2027', group: 'cal', defaultSrc: 'https://placehold.co/300x400/0047AB/FFC107?text=Calendar+2027' }
+        ];
+
+        function loadSavedImages() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_IMAGES)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveImages(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(data));
+            } catch (e) {
+                console.warn('Storage limit reached. Try uploading smaller image files.');
+            }
+        }
+
+        function applyAllImages() {
+            const saved = loadSavedImages();
+
+            // Logo (Header & Footer)
+            const logoSrc = saved.logo || '';
+            const hLogo = document.getElementById('siteLogoHeader');
+            const hFallback = document.getElementById('siteLogoHeaderFallback');
+            const fLogo = document.getElementById('siteLogoFooter');
+            const fFallback = document.getElementById('siteLogoFooterFallback');
+            if (logoSrc) {
+                hLogo.src = logoSrc; hLogo.classList.remove('hidden'); hFallback.classList.add('hidden');
+                fLogo.src = logoSrc; fLogo.classList.remove('hidden'); fFallback.classList.add('hidden');
+            } else {
+                hLogo.classList.add('hidden'); hFallback.classList.remove('hidden');
+                fLogo.classList.add('hidden'); fFallback.classList.remove('hidden');
+            }
+
+            // Visiting Card
+            const vcSrc = saved.visitingCard || 'https://placehold.co/900x500/FFC107/0047AB?text=Chennai+Cheppals+Visiting+Card';
+            document.getElementById('visitingCardImg').src = vcSrc;
+            document.getElementById('downloadVisitingCard').href = vcSrc;
+
+            // Store Photos
+            document.getElementById('storeFrontImg').src = saved.storeFront || 'https://placehold.co/600x450/0047AB/FFFFFF?text=Shop+Front+View';
+            document.getElementById('storeInsideImg').src = saved.storeInside || 'https://placehold.co/600x450/FF4500/FFFFFF?text=Inside+Collections';
+
+            // Calendars 2022–2027
+            ['2022', '2023', '2024', '2025', '2026', '2027'].forEach(yr => {
+                const slot = IMAGE_SLOTS.find(s => s.id === 'cal' + yr);
+                const el = document.getElementById('calImg' + yr);
+                if (el && slot) {
+                    el.src = saved['cal' + yr] || slot.defaultSrc;
+                }
+            });
+        }
+
+        function renderAdminSlots() {
+            const saved = loadSavedImages();
+            const brandContainer = document.getElementById('adminBrandSlots');
+            const calContainer = document.getElementById('adminCalendarSlots');
+            brandContainer.innerHTML = '';
+            calContainer.innerHTML = '';
+
+            IMAGE_SLOTS.forEach(slot => {
+                const currentSrc = saved[slot.id] || slot.defaultSrc || 'https://placehold.co/200x200/0047AB/FFFFFF?text=No+Logo';
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-3 border border-slate-200 flex flex-col gap-2.5';
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${currentSrc}" alt="${slot.label}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 bg-slate-100 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-slate-800 truncate">${slot.label}</p>
+                            <p class="text-[10px] text-slate-500">${saved[slot.id] ? 'Custom uploaded' : 'Default placeholder'}</p>
+                        </div>
+                    </div>
+                    <label class="w-full py-1.5 px-3 rounded-lg bg-royal/10 hover:bg-royal hover:text-white text-royal text-xs font-semibold text-center cursor-pointer transition-colors">
+                        <i class="fa-solid fa-upload mr-1"></i> Upload Photo
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, '${slot.id}')">
+                    </label>
+                `;
+                if (slot.group === 'brand') {
+                    brandContainer.appendChild(card);
+                } else {
+                    calContainer.appendChild(card);
+                }
+            });
+        }
+
+        function handleImageUpload(event, slotId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const saved = loadSavedImages();
+                saved[slotId] = e.target.result;
+                saveImages(saved);
+                applyAllImages();
+                renderAdminSlots();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetAllImages() {
+            localStorage.removeItem(STORAGE_KEY_IMAGES);
+            applyAllImages();
+            renderAdminSlots();
+        }
+
+        // Admin Modal Logic
+        let adminUnlocked = false;
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (adminUnlocked) {
+                document.getElementById('adminPinGate').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                renderAdminSlots();
+            } else {
+                document.getElementById('adminPinGate').classList.remove('hidden');
+                document.getElementById('adminDashboard').classList.add('hidden');
+                document.getElementById('adminPinError').classList.add('hidden');
+                document.getElementById('adminPinInput').value = '';
+            }
+        }
+
+        function verifyAdminPin() {
+            const input = document.getElementById('adminPinInput').value.trim();
+            if (input === DEFAULT_PIN) {
+                adminUnlocked = true;
+                document.getElementById('adminPinGate').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                renderAdminSlots();
+            } else {
+                document.getElementById('adminPinError').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Bilingual Translation Dictionary (English / Tamil)
+        const translations = {
+            en: {
+                langBtn: "தமிழ்",
+                brand_name: "Chennai Cheppals",
+                brand_sub: "சென்னை செப்பல்ஸ் • வனவாசி",
+                nav_home: "Home",
+                nav_brands: "Brands",
+                nav_products: "Products",
+                nav_story: "Story & Calendars",
+                nav_visit: "Visit Us",
+                btn_whatsapp_us: "WhatsApp Us",
+                hero_badge: "5+ Years in Vanavasi | 100% Genuine Brands",
+                hero_title: "Step into Comfort & Style at Chennai Cheppals",
+                hero_subtitle: "Serving Vanavasi & Salem since 15.10.2021 with top branded footwear, ortho care, and school/college essentials for the whole family.",
+                cta_whatsapp: "Chat on WhatsApp",
+                cta_directions: "Get Directions",
+                stat_est: "Established",
+                stat_brands: "Top Brands",
+                stat_quality: "Genuine Quality",
+                brands_kicker: "100% Original Products",
+                brands_title: "Top Brands We Carry",
+                prod_kicker: "Shop Collections",
+                prod_title: "Everything Your Family Needs",
+                prod_subtitle: "Tap any category below to check the latest models, sizes, and prices directly on WhatsApp.",
+                cat1_title: "Branded Cheppals & Sandals",
+                cat1_desc: "Latest models for Men, Women & Kids. Daily wear, festive sandals, flip-flops, and sturdy outdoor footwear.",
+                cat2_title: "Ortho & Medical Cheppals",
+                cat2_desc: "Extra-soft, doctor-recommended comfort footwear specially designed for seniors, heel pain relief, and diabetic foot care.",
+                cat3_title: "School & College Essentials",
+                cat3_desc: "Durable black & white school shoes, spacious school bags, trendy college backpacks, and insulated lunch bags.",
+                cat4_title: "Accessories & More",
+                cat4_desc: "Quality cotton socks for school & office, durable leather-finish belts, and everyday footwear care essentials.",
+                btn_check_wa: "Check Availability",
+                story_badge: "Launched 15.10.2021",
+                story_title: "Our Journey in Vanavasi",
+                story_desc: "Since opening our doors on October 15, 2021, Chennai Cheppals has proudly served families across Vanavasi and Salem with honest pricing, genuine brands, and warm hospitality.",
+                story_quote: "Every customer is the foundation of our growth.",
+                main_branch_label: "Our Main Branch:",
+                photo_front: "Shop Front View",
+                photo_inside: "Footwear Display",
+                cal_kicker: "Annual Tradition",
+                cal_title: "6-Year Calendar Archive (2022–2027)",
+                cal_subtitle: "Tap any year to preview our annual shop calendar.",
+                footer_brand: "Chennai Cheppals",
+                footer_tagline: "Quality Footwear & Accessories for the Whole Family — Trusted Since 2021.",
+                visiting_card_title: "Official Visiting Card",
+                btn_zoom: "Zoom",
+                btn_download: "Save",
+                map_title: "Find Us in Vanavasi, Salem",
+                btn_open_maps: "Open in Google Maps"
+            },
+            ta: {
+                langBtn: "English",
+                brand_name: "சென்னை செப்பல்ஸ்",
+                brand_sub: "Chennai Cheppals • Vanavasi",
+                nav_home: "முகப்பு",
+                nav_brands: "பிராண்டுகள்",
+                nav_products: "பொருட்கள்",
+                nav_story: "எங்களைப் பற்றி",
+                nav_visit: "முகவரி",
+                btn_whatsapp_us: "வாட்ஸ்அப்",
+                hero_badge: "வனவாசியில் 5+ ஆண்டுகள் | 100% தரமான பிராண்டுகள்",
+                hero_title: "சென்னை செப்பல்ஸில் தரமும் ஆறுதலும் இணைந்த காலணிகள்",
+                hero_subtitle: "15.10.2021 முதல் வனவாசி மற்றும் சேலம் மக்களுக்காக பிராண்டட் காலணிகள், மெடிக்கல் செப்பல்ஸ் மற்றும் பள்ளி/கல்லூரி பொருட்கள்.",
+                cta_whatsapp: "வாட்ஸ்அப்பில் தொடர்பு கொள்ள",
+                cta_directions: "வழிகாட்டி (Maps)",
+                stat_est: "துவங்கப்பட்ட ஆண்டு",
+                stat_brands: "முன்னணி பிராண்டுகள்",
+                stat_quality: "உத்தரவாத தரம்",
+                brands_kicker: "100% அசல் தயாரிப்புகள்",
+                brands_title: "எங்களிடம் கிடைக்கும் பிராண்டுகள்",
+                prod_kicker: "கலெக்‌ஷன்கள்",
+                prod_title: "குடும்பத்தினர் அனைவருக்கும் ஏற்றவை",
+                prod_subtitle: "புதிய மாடல்கள், அளவுகள் மற்றும் விலையை அறிய வாட்ஸ்அப் பட்டனை அழுத்தவும்.",
+                cat1_title: "பிராண்டட் செப்பல்ஸ் & சாண்டல்ஸ்",
+                cat1_desc: "குழந்தைகள் முதல் பெரியவர்கள் வரை அனைவருக்கும் எல்லா விதமான புதிய மாடல் காலணிகள் கிடைக்கும்.",
+                cat2_title: "ஆர்த்தோ & மெடிக்கல் செப்பல்ஸ்",
+                cat2_desc: "வயதானவர்களுக்கும், கால் வலி உள்ளவர்களுக்கும் மென்மையான மெடிக்கல் காலணிகள் கிடைக்கும்.",
+                cat3_title: "பள்ளி & கல்லூரி பொருட்கள்",
+                cat3_desc: "பள்ளி, கல்லூரி மாணவர்களுக்கு பேக், ஷூ, லஞ்ச் பேக் அனைத்தும் தரமாகவும் குறைந்த விலையிலும் கிடைக்கும்.",
+                cat4_title: "சாக்ஸ், பெல்ட் & இதர பொருட்கள்",
+                cat4_desc: "தரமான காட்டன் சாக்ஸ், பெல்ட் மற்றும் அன்றாட பயன்பாட்டிற்கான அனைத்து பொருட்களும் கிடைக்கும்.",
+                btn_check_wa: "வாட்ஸ்அப்பில் கேட்க",
+                story_badge: "துவக்கம்: 15.10.2021",
+                story_title: "வனவாசியில் எங்கள் பயணம்",
+                story_desc: "அக்டோபர் 15, 2021 அன்று துவங்கப்பட்ட சென்னை செப்பல்ஸ், நியாயமான விலையிலும் சிறந்த தரத்திலும் வனவாசி மக்களின் நம்பிக்கையைப் பெற்றுள்ளது.",
+                story_quote: "ஒவ்வொரு வாடிக்கையாளர்களும் எங்களின் வளர்ச்சிக்கு முதன்மையானவர்கள்.",
+                main_branch_label: "எங்கள் தலைமை கிளை:",
+                photo_front: "கடையின் முகப்புத் தோற்றம்",
+                photo_inside: "உட்புறக் காட்சி",
+                cal_kicker: "ஆண்டுத் தொகுப்பு",
+                cal_title: "6 ஆண்டு காலண்டர் தொகுப்பு (2022–2027)",
+                cal_subtitle: "எந்த ஆண்டின் காலண்டரையும் பெரிதாகப் பார்க்க அழுத்தவும்.",
+                footer_brand: "சென்னை செப்பல்ஸ்",
+                footer_tagline: "குடும்பத்தினர் அனைவருக்கும் தரமான காலணிகள் — 2021 முதல்.",
+                visiting_card_title: "கடையின் விசிட்டிங் கார்டு",
+                btn_zoom: "பெரிதாக்கு",
+                btn_download: "சேமி",
+                map_title: "வனவாசி, சேலத்தில் எங்களை அணுக",
+                btn_open_maps: "கூகுள் மேப்ஸில் பார்க்க"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ta' : 'en';
+            const dict = translations[currentLang];
+            document.getElementById('langLabel').textContent = dict.langBtn;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+        }
+
+        // Calendar Modal Functions
+        const calendarColors = {
+            '2022': 'FFC107/003380',
+            '2023': '0047AB/FFFFFF',
+            '2024': 'FF4500/FFFFFF',
+            '2025': '1E3A8A/FFC107',
+            '2026': '991B1B/FFFFFF',
+            '2027': '0047AB/FFC107'
+        };
+
+        function openCalendarModal(year) {
+            const imgEl = document.getElementById('calImg' + year);
+            const src = imgEl ? imgEl.src : '';
+            openImageModal(src, 'Chennai Cheppals — ' + year + ' Calendar');
+        }
+
+        function openImageModal(src, title) {
+            const modal = document.getElementById('calendarModal');
+            document.getElementById('modalYearTitle').textContent = title || 'Chennai Cheppals';
+            document.getElementById('modalCalImg').src = src;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCalendarModal() {
+            const modal = document.getElementById('calendarModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Apply saved images on initial load
+        applyAllImages();
+    </script>
+</body>
+</html>

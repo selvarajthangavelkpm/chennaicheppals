@@ -1,0 +1,122 @@
+{% extends 'cms/base.html' %}
+{% block title %}Edit {{ page.slug }}{% endblock %}
+{% block content %}
+<h1>Edit {{ page.slug }}</h1>
+{% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+<p>{% if page.archived_at %}Archived{% elif page.published_revision_id %}Published revision {{ page.published_revision.number }}{% else %}Draft{% endif %}</p>
+
+<h2 id="revisions">Revisions</h2>
+<ul class="rows">
+    {% for revision in revisions %}
+    <li>
+        <span>Revision {{ revision.number }} · {{ revision.created_at|date:"j M Y H:i" }}</span>
+        <a href="{% url 'page-preview' page.pk revision.pk %}">English preview</a>
+        <a href="{% url 'page-preview' page.pk revision.pk %}?lang=ta">Tamil preview</a>
+        {% if not page.archived_at and revision.pk != page.published_revision_id %}
+        <form method="post" action="{% url 'page-action' page.pk 'publish' %}">
+            {% csrf_token %}
+            <input type="hidden" name="version" value="{{ version }}">
+            <input type="hidden" name="published" value="{{ page.published_revision_id|default:'0' }}">
+            <input type="hidden" name="revision" value="{{ revision.pk }}">
+            <button>Publish revision</button>
+        </form>
+        {% endif %}
+    </li>
+    {% empty %}<li>Save a draft to create the first revision.</li>{% endfor %}
+</ul>
+
+{% if page.template != 'home' %}
+<div class="actions">
+    {% if page.archived_at %}
+        <form method="post" action="{% url 'page-action' page.pk 'restore' %}">
+            {% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
+            <input type="hidden" name="published" value="0"><button>Restore as draft</button>
+        </form>
+    {% else %}
+        {% if page.published_revision_id %}
+        <form method="post" action="{% url 'page-action' page.pk 'unpublish' %}">
+            {% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
+            <input type="hidden" name="published" value="{{ page.published_revision_id }}"><button>Unpublish</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{% url 'page-action' page.pk 'archive' %}">
+            {% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
+            <input type="hidden" name="published" value="{{ page.published_revision_id|default:'0' }}"><button>Archive</button>
+        </form>
+    {% endif %}
+</div>
+{% endif %}
+{% if not page.archived_at %}
+<h2>Draft contents</h2>
+<form method="post" class="editor" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.version.errors }}
+    {{ form.version }}
+    {% if page.template == "home" %}
+    <section id="homepage-slideshow" class="calendar-editor">
+        <h3>Homepage slideshow</h3>
+        <p>Upload up to four JPG, PNG, or WebP photos, up to 32 MiB each, or choose them from Media. New uploads resize automatically. With no slides selected, the banner uses published shop and product photos.</p>
+        <div class="calendar-image-fields">
+        {% for label, existing, upload in form.slideshow_fields %}
+            <fieldset>
+                <legend>{{ label }}</legend>
+                <div>{{ upload.as_field_group }}</div>
+                <div>{{ existing.as_field_group }}</div>
+            </fieldset>
+        {% endfor %}
+        </div>
+        <button>Save draft</button>
+    </section>
+    <section id="shop-photos" class="calendar-editor">
+        <h3>Shop photos</h3>
+        <p>Choose an image from Media or upload a JPG, PNG, or WebP up to 8 MiB. Save the draft and publish the revision to update the public site.</p>
+        <div class="calendar-image-fields">
+        {% for label, existing, upload in form.shop_photo_fields %}
+            <fieldset>
+                <legend>{{ label }}</legend>
+                <div>{{ upload.as_field_group }}</div>
+                <div>{{ existing.as_field_group }}</div>
+            </fieldset>
+        {% endfor %}
+        </div>
+        <button>Save draft</button>
+    </section>
+    <section id="brand-photos" class="calendar-editor">
+        <h3>Top Brands images</h3>
+        <p>Upload a JPG, PNG, or WebP up to 8 MiB, or choose an image from Media. Save the draft and publish the revision to update the brand cards.</p>
+        <div class="calendar-image-fields">
+        {% for label, existing, upload in form.brand_photo_fields %}
+            <fieldset>
+                <legend>{{ label }}</legend>
+                <div>{{ upload.as_field_group }}</div>
+                <div>{{ existing.as_field_group }}</div>
+            </fieldset>
+        {% endfor %}
+        </div>
+        <button>Save draft</button>
+    </section>
+    <section id="calendar-images" class="calendar-editor">
+        <h3>Calendar images</h3>
+        <p>Upload a JPG, PNG, or WebP up to 8 MiB for each year, or choose a photo from your media library. Save the draft, then publish the new revision to update the website.</p>
+        {{ form.calendar_years.as_field_group }}
+        <p>To add a year, include it in the list and save the draft. Its upload field appears when the editor reloads.</p>
+        <div class="calendar-image-fields">
+        {% for year, existing, upload in form.calendar_fields %}
+            <fieldset>
+                <legend>{{ year }}</legend>
+                <div>{{ upload.as_field_group }}</div>
+                <div>{{ existing.as_field_group }}</div>
+            </fieldset>
+        {% endfor %}
+        </div>
+        <button>Save draft</button>
+    </section>
+    {% endif %}
+    {% for field in form.other_fields %}
+        <div>{{ field.as_field_group }}</div>
+    {% endfor %}
+    <button>Save draft</button>
+</form>
+{% endif %}
+{% endblock %}

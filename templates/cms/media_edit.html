@@ -1,0 +1,11 @@
+{% extends 'cms/base.html' %}
+{% block title %}Edit image{% endblock %}
+{% block content %}
+<h1>{{ media.original_name }}</h1>
+{% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+<img class="preview" src="{% url 'private-media' media.pk %}" alt="{{ media.alt_en }}">
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save alt text</button></form>
+<form method="post" action="{% url 'media-delete' media.pk %}" class="actions">
+    {% csrf_token %}<button>Remove from library</button>
+</form>
+{% endblock %}

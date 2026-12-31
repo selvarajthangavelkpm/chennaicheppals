@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #17243c; font: 1rem/1.55 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; background: #003380; color: white; padding: 1rem max(1rem, calc((100% - 75rem) / 2)); }
+header a { color: white; }
+header > a { font-weight: 750; text-decoration: none; }
+nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+main { width: min(75rem, 100% - 2rem); margin: 2rem auto 4rem; padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid #dbe4f0; border-radius: .75rem; }
+a { color: #0047ab; }
+input:not([type=hidden]), textarea, select { display: block; width: 100%; max-width: 42rem; border: 1px solid #8190a6; border-radius: .35rem; font: inherit; padding: .45rem .6rem; }
+label { font-weight: 600; }
+button { border: 0; border-radius: .35rem; background: #0047ab; color: white; padding: .48rem .85rem; font: inherit; font-weight: 650; cursor: pointer; }
+button:hover { background: #003380; }
+header button { color: #003380; background: #fff; }
+header button:hover { background: #e1eaff; }
+:focus-visible { outline: 3px solid #e29500; outline-offset: 2px; }
+.error, .errorlist { color: #9b2217; }
+.helptext { color: #44536b; display: block; font-size: .9rem; }
+.login { width: min(26rem, 100%); }
+.editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; align-items: start; }
+.editor p { margin: 0; }
+.editor button, .editor ul.errorlist { grid-column: 1 / -1; justify-self: start; }
+.calendar-editor { grid-column: 1 / -1; padding-block: .5rem 1.5rem; border-bottom: 1px solid #dbe4f0; }
+.product-gallery-admin { grid-column: 1 / -1; }
+.editor input[type=checkbox] { display: inline-block; width: auto; }
+.calendar-editor > p { margin-bottom: .8rem; }
+.calendar-image-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.calendar-image-fields fieldset { min-width: 0; border: 1px solid #dbe4f0; border-radius: .5rem; padding: .75rem; }
+.calendar-image-fields legend { padding-inline: .35rem; font-weight: 750; }
+.calendar-image-fields fieldset > div + div { margin-top: .65rem; }
+.rows { list-style: none; padding: 0; }
+.rows li { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; border-bottom: 1px solid #dbe4f0; padding: .65rem 0; }
+.actions { margin: 1rem 0; }
+.thumb { width: 3rem; height: 3rem; object-fit: cover; }
+.preview { display: block; max-width: min(24rem, 100%); max-height: 20rem; }
+.dashboard li { margin: .8rem 0; }
